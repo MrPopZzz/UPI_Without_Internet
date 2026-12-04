@@ -22,12 +22,12 @@ public class PaymentInstruction {
 	private BigDecimal amount;
 	private String pinHash;
 	private String nonce; // UUID, unique per payment intent
-	private String signedAt; // epoch millis, when sender signed
+	private Long signedAt; // epoch millis, when sender signed
 	
 	public PaymentInstruction() {}
 	
 	public PaymentInstruction(String senderVpa, String receiverVpa, BigDecimal amount,
-			String pinHash, String nonce, String signedAt) {
+			String pinHash, String nonce, Long signedAt) {
 		this.senderVpa = senderVpa;
 		this.receiverVpa = receiverVpa;
 		this.amount = amount;
@@ -51,6 +51,6 @@ public class PaymentInstruction {
 	public String getNonce() { return nonce; }
 	public void setNonce(String nonce) { this.nonce = nonce; }
 	
-	public String getSignedAt() { return signedAt; }
-	public void setSignedAt(String signedAt) { this.signedAt = signedAt; }
+	public Long getSignedAt() { return signedAt; }
+	public void setSignedAt(Long signedAt) { this.signedAt = signedAt; }
 }
