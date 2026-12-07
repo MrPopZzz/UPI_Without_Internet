@@ -15,6 +15,11 @@ import com.zeronetpay.upioffline.model.AccountRepository;
 import com.zeronetpay.upioffline.model.MeshPacket;
 import com.zeronetpay.upioffline.model.PaymentInstruction;
 
+/**
+ * Helper service that:
+ * 		- seeds demo accounts on startup
+ * 		- simulates "sender phone creates an encrypted packet" flow 
+ */
 @Service
 public class ProductionService {
 
@@ -40,6 +45,24 @@ public class ProductionService {
 		}
 	}
 	
+	/**
+	 * Simulates the sender's phone
+	 *   - build a PaymentInstruction with a fresh nonce + signedAt timestamp
+	 *   - encrypt with the server's public key (hybrid RSA + AES)
+	 *   - wrap in a mesh packet with ttl
+	 *     
+	 * In a real Android app, this exact code (minus the server side reference) would
+	 * run on the phone. The phone would have already cached the server's public key
+	 * during a previous online session.
+	 * 
+	 * @param senderVpa
+	 * @param receiverVpa
+	 * @param amount
+	 * @param pin
+	 * @param ttl
+	 * @return
+	 * @throws Exception
+	 */
 	public MeshPacket createPacket(String senderVpa, String receiverVpa, BigDecimal amount,
 			String pin, int ttl) throws Exception
 	{
