@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import com.zeronetpay.upioffline.crypto.HybridCryptoService;
 import com.zeronetpay.upioffline.model.MeshPacket;
 import com.zeronetpay.upioffline.model.PaymentInstruction;
 import com.zeronetpay.upioffline.model.Transaction;

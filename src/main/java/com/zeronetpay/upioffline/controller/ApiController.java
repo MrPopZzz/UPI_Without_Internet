@@ -15,11 +15,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
+import com.zeronetpay.upioffline.crypto.ServerKeyHolder;
 import com.zeronetpay.upioffline.model.Account;
 import com.zeronetpay.upioffline.model.AccountRepository;
 import com.zeronetpay.upioffline.model.MeshPacket;
 import com.zeronetpay.upioffline.model.Transaction;
 import com.zeronetpay.upioffline.model.TransactionRepository;
+import com.zeronetpay.upioffline.service.BridgeIngestionService;
+import com.zeronetpay.upioffline.service.IdempotencyService;
+import com.zeronetpay.upioffline.service.MeshSimulatorService;
+import com.zeronetpay.upioffline.service.ProductionService;
 
 /**
  * Public REST Surface
@@ -47,7 +52,7 @@ public class ApiController {
 	
 	@Autowired private TransactionRepository transactionRepository;
 	
-	@Autowired private IndempotencyService idempotencyService;
+	@Autowired private IdempotencyService idempotencyService;
 	
 	// key
 	@GetMapping("/server-key")
@@ -83,7 +88,7 @@ public class ApiController {
 	}
 	
 	public static class DemoSendRequest {
-		public String senderVpa,;
+		public String senderVpa;
 		public String receiverVpa;
 		public BigDecimal amount;
 		public String pin;
