@@ -31,13 +31,13 @@ public class BridgeIngestionService {
 	private static final Logger log = LoggerFactory.getLogger(BridgeIngestionService.class);
 	
 	@Autowired
-	private final IdempotencyService idempotencyService;
+	private IdempotencyService idempotencyService;
 	
 	@Autowired
-	private final SettlementService settlementService;
+	private SettlementService settlementService;
 	
 	@Autowired
-	private final HybridCryptoService crypto;
+	private HybridCryptoService crypto;
 	
 	@Value("${upi.mesh.packet-max-age-seconds:86400}")
 	private long maxAgeSeconds;

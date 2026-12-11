@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import com.zeronetpay.upioffline.crypto.ServerKeyHolder;
 import com.zeronetpay.upioffline.model.Account;
@@ -25,6 +24,7 @@ import com.zeronetpay.upioffline.service.BridgeIngestionService;
 import com.zeronetpay.upioffline.service.IdempotencyService;
 import com.zeronetpay.upioffline.service.MeshSimulatorService;
 import com.zeronetpay.upioffline.service.ProductionService;
+import com.zeronetpay.upioffline.service.VirtualDevice;
 
 /**
  * Public REST Surface
@@ -58,7 +58,7 @@ public class ApiController {
 	@GetMapping("/server-key")
 	public Map<String, String> getServerPublicKey() {
 		return Map.of(
-				"publicKey", serverKey,
+				"publicKey", serverKey.getPublicKeyBase64(),
 				"algorithm", "RSA-2048 / OAEP-SHA256",
 				"hybridScheme", "RSA-OAEP encrypts an AES-256-GCM session key"
 		);
@@ -142,16 +142,16 @@ public class ApiController {
 	 */
 	@PostMapping("/mesh/flush")
 	public Map<String, Object> meshFlush() {
-		List<MeshSimulatorService.BridgeUploads> uploads = meshSimulatorService.collectBridgeUploads();
+		List<MeshSimulatorService.BridgeUpload> uploads = meshSimulatorService.collectBridgeUploads();
 		List<Map<String, Object>> results = new ArrayList<>();
 		
 		// upload in parallel to exercise concurrent idempotency
-		uploads.parallelStream.forEach(up -> {
+		uploads.parallelStream().forEach(up -> {
 				BridgeIngestionService.IngestResult r =
 					bridgeIngestionService.ingest(up.packet(), up.bridgeNodeId(), 5 - up.packet().getTtl());
 				synchronized (results) {
 					results.add(Map.of(
-							"bridgeNode", up.getBridgeNodeId(),
+							"bridgeNode", up.bridgeNodeId(),
 							"packetId", up.packet().getPacketId().substring(0, 8),
 							"outcome", r.outcome(),
 							"reason", r.reason() == null ? "" : r.reason(),

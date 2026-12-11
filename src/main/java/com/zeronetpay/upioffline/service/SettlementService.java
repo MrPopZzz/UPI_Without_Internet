@@ -30,10 +30,10 @@ public class SettlementService {
 	private static final Logger log = LoggerFactory.getLogger(SettlementService.class);
 	
 	@Autowired
-	private final AccountRepository accountRepository;
+	private AccountRepository accountRepository;
 	
 	@Autowired
-	private final TransactionRepository transactionRepository;
+	private TransactionRepository transactionRepository;
 	
 	@Transactional
 	public Transaction settle(PaymentInstruction instruction, String packetHash,
