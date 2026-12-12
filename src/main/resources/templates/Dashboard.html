@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>UPI Offline Mesh — Demo</title>
+    <title>UPI Offline Mesh</title>
     <style>
         * { box-sizing: border-box; }
         body {
@@ -75,7 +75,7 @@
 </head>
 <body>
 <div class="container">
-    <h1>📡 UPI Offline Mesh — Live Demo</h1>
+    <h1>📡 UPI Offline Mesh - Live Demo</h1>
     <p class="small">
         Send money in a basement with zero internet. Encrypted packets gossip from phone to phone
         until one with 4G reaches the backend.
@@ -88,16 +88,16 @@
             <span class="step-num">1</span><strong>Compose payment</strong> (simulates sender phone)
             <br>
             <select id="senderVpa">
-                <option>alice@demo</option>
-                <option>bob@demo</option>
-                <option>carol@demo</option>
+                <option>sayan@demo</option>
+                <option>arun@demo</option>
+                <option>shiuli@demo</option>
             </select>
             →
             <select id="receiverVpa">
-                <option>bob@demo</option>
-                <option>carol@demo</option>
-                <option>alice@demo</option>
-                <option>dave@demo</option>
+                <option>arun@demo</option>
+                <option>shiuli@demo</option>
+                <option>sayan@demo</option>
+                <option>pooja@demo</option>
             </select>
             ₹<input type="number" id="amount" value="500" style="width: 100px">
             PIN <input type="text" id="pin" value="1234" style="width: 80px" maxlength="4">
@@ -203,7 +203,7 @@ async function sendPacket() {
         amount: parseFloat(document.getElementById('amount').value),
         pin: document.getElementById('pin').value,
         ttl: 5,
-        startDevice: 'phone-alice'
+        startDevice: 'phone-sayan'
     };
     const r = await fetch('/api/demo/send', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
